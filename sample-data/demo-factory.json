@@ -1,0 +1,189 @@
+{
+  "name": "Apex Precision Aerospace & Automotive Advanced Manufacturing Facility",
+  "timezone": "UTC",
+  "horizonStart": "2026-01-05T06:00:00Z",
+  "horizonEnd": "2026-01-06T00:00:00Z",
+  "machines": [
+    {"id": "M1", "name": "5-Axis CNC Milling Center", "busyKw": 22.0, "idleKw": 2.5},
+    {"id": "M2", "name": "Precision CNC Turning Lathe", "busyKw": 16.5, "idleKw": 1.8},
+    {"id": "M3", "name": "Wire EDM Precision Cutter", "busyKw": 12.0, "idleKw": 1.2},
+    {"id": "M4", "name": "Vacuum Heat Treatment Furnace", "busyKw": 32.0, "idleKw": 4.0},
+    {"id": "M5", "name": "CNC Precision Cylindrical Grinder", "busyKw": 14.0, "idleKw": 1.5},
+    {"id": "M6", "name": "Robotic CMM Optical Inspection Cell", "busyKw": 6.0, "idleKw": 0.8},
+    {"id": "M7", "name": "Laser Etching & Deburring Cell", "busyKw": 8.5, "idleKw": 1.0}
+  ],
+  "workers": [
+    {"id": "W1", "name": "Marcus Vance", "skills": ["machining", "cnc_specialist"]},
+    {"id": "W2", "name": "Elena Rostova", "skills": ["machining", "grinding"]},
+    {"id": "W3", "name": "Dmitri Volkov", "skills": ["thermal_process", "machining"]},
+    {"id": "W4", "name": "Sarah Jenkins", "skills": ["metrology", "quality"]},
+    {"id": "W5", "name": "Aiden Chen", "skills": ["cnc_specialist", "edm_specialist"]},
+    {"id": "W6", "name": "Priya Patel", "skills": ["quality", "finishing", "metrology"]}
+  ],
+  "shifts": [
+    {"weekday": 0, "start": "06:00", "end": "23:59"}
+  ],
+  "blockedWindows": [
+    {"resourceId": "M1", "start": "2026-01-05T09:30:00Z", "end": "2026-01-05T10:15:00Z", "kind": "maintenance"},
+    {"resourceId": null, "start": "2026-01-05T12:00:00Z", "end": "2026-01-05T12:45:00Z", "kind": "break"},
+    {"resourceId": "M4", "start": "2026-01-05T14:30:00Z", "end": "2026-01-05T15:15:00Z", "kind": "maintenance"},
+    {"resourceId": null, "start": "2026-01-05T18:00:00Z", "end": "2026-01-05T18:30:00Z", "kind": "break"},
+    {"resourceId": "M6", "start": "2026-01-05T20:00:00Z", "end": "2026-01-05T20:30:00Z", "kind": "maintenance"}
+  ],
+  "jobs": [
+    {
+      "id": "J1", "name": "Turbine Impeller Rotor", "priority": 9,
+      "releaseTime": "2026-01-05T06:00:00Z", "deadline": "2026-01-05T15:30:00Z",
+      "operations": [
+        {"id": "J1-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 45, "requiredSkill": "machining"},
+        {"id": "J1-O2", "sequence": 1, "machineId": "M4", "durationMinutes": 35, "requiredSkill": "thermal_process"},
+        {"id": "J1-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 30, "requiredSkill": "grinding"},
+        {"id": "J1-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J2", "name": "High-Pressure Hydraulic Manifold", "priority": 8,
+      "releaseTime": "2026-01-05T06:00:00Z", "deadline": "2026-01-05T16:00:00Z",
+      "operations": [
+        {"id": "J2-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 50, "requiredSkill": "machining"},
+        {"id": "J2-O2", "sequence": 1, "machineId": "M3", "durationMinutes": 40, "requiredSkill": "edm_specialist"},
+        {"id": "J2-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 25, "requiredSkill": "grinding"},
+        {"id": "J2-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J3", "name": "Titanium Landing Gear Actuator", "priority": 10,
+      "releaseTime": "2026-01-05T06:00:00Z", "deadline": "2026-01-05T14:30:00Z",
+      "operations": [
+        {"id": "J3-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 55, "requiredSkill": "cnc_specialist"},
+        {"id": "J3-O2", "sequence": 1, "machineId": "M4", "durationMinutes": 40, "requiredSkill": "thermal_process"},
+        {"id": "J3-O3", "sequence": 2, "machineId": "M6", "durationMinutes": 25, "requiredSkill": "metrology"},
+        {"id": "J3-O4", "sequence": 3, "machineId": "M7", "durationMinutes": 20, "requiredSkill": "finishing"}
+      ]
+    },
+    {
+      "id": "J4", "name": "Aero Engine Combustion Nozzle", "priority": 7,
+      "releaseTime": "2026-01-05T06:30:00Z", "deadline": "2026-01-05T17:00:00Z",
+      "operations": [
+        {"id": "J4-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 40, "requiredSkill": "machining"},
+        {"id": "J4-O2", "sequence": 1, "machineId": "M3", "durationMinutes": 35, "requiredSkill": "edm_specialist"},
+        {"id": "J4-O3", "sequence": 2, "machineId": "M7", "durationMinutes": 25, "requiredSkill": "finishing"},
+        {"id": "J4-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J5", "name": "Planetary Gear Sun Shaft", "priority": 6,
+      "releaseTime": "2026-01-05T06:30:00Z", "deadline": "2026-01-05T18:00:00Z",
+      "operations": [
+        {"id": "J5-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 45, "requiredSkill": "machining"},
+        {"id": "J5-O2", "sequence": 1, "machineId": "M4", "durationMinutes": 30, "requiredSkill": "thermal_process"},
+        {"id": "J5-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 35, "requiredSkill": "grinding"},
+        {"id": "J5-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J6", "name": "Cryogenic Valve Spindle", "priority": 8,
+      "releaseTime": "2026-01-05T07:00:00Z", "deadline": "2026-01-05T17:30:00Z",
+      "operations": [
+        {"id": "J6-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 50, "requiredSkill": "machining"},
+        {"id": "J6-O2", "sequence": 1, "machineId": "M5", "durationMinutes": 30, "requiredSkill": "grinding"},
+        {"id": "J6-O3", "sequence": 2, "machineId": "M7", "durationMinutes": 20, "requiredSkill": "finishing"},
+        {"id": "J6-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "metrology"}
+      ]
+    },
+    {
+      "id": "J7", "name": "Avionics Radar Enclosure", "priority": 5,
+      "releaseTime": "2026-01-05T07:00:00Z", "deadline": "2026-01-05T19:00:00Z",
+      "operations": [
+        {"id": "J7-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 60, "requiredSkill": "cnc_specialist"},
+        {"id": "J7-O2", "sequence": 1, "machineId": "M7", "durationMinutes": 30, "requiredSkill": "finishing"},
+        {"id": "J7-O3", "sequence": 2, "machineId": "M6", "durationMinutes": 25, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J8", "name": "Turbine Stator Vane Ring", "priority": 9,
+      "releaseTime": "2026-01-05T07:30:00Z", "deadline": "2026-01-05T16:30:00Z",
+      "operations": [
+        {"id": "J8-O1", "sequence": 0, "machineId": "M3", "durationMinutes": 55, "requiredSkill": "edm_specialist"},
+        {"id": "J8-O2", "sequence": 1, "machineId": "M4", "durationMinutes": 45, "requiredSkill": "thermal_process"},
+        {"id": "J8-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 30, "requiredSkill": "grinding"},
+        {"id": "J8-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J9", "name": "Drive Axle Differential Pinion", "priority": 6,
+      "releaseTime": "2026-01-05T08:00:00Z", "deadline": "2026-01-05T20:00:00Z",
+      "operations": [
+        {"id": "J9-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 45, "requiredSkill": "machining"},
+        {"id": "J9-O2", "sequence": 1, "machineId": "M5", "durationMinutes": 30, "requiredSkill": "grinding"},
+        {"id": "J9-O3", "sequence": 2, "machineId": "M7", "durationMinutes": 25, "requiredSkill": "finishing"},
+        {"id": "J9-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J10", "name": "Flight Control Bellcrank", "priority": 7,
+      "releaseTime": "2026-01-05T08:30:00Z", "deadline": "2026-01-05T19:30:00Z",
+      "operations": [
+        {"id": "J10-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 40, "requiredSkill": "machining"},
+        {"id": "J10-O2", "sequence": 1, "machineId": "M4", "durationMinutes": 30, "requiredSkill": "thermal_process"},
+        {"id": "J10-O3", "sequence": 2, "machineId": "M6", "durationMinutes": 25, "requiredSkill": "metrology"}
+      ]
+    },
+    {
+      "id": "J11", "name": "Fuel Injection Distribution Block", "priority": 8,
+      "releaseTime": "2026-01-05T09:00:00Z", "deadline": "2026-01-05T18:30:00Z",
+      "operations": [
+        {"id": "J11-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 40, "requiredSkill": "machining"},
+        {"id": "J11-O2", "sequence": 1, "machineId": "M3", "durationMinutes": 45, "requiredSkill": "edm_specialist"},
+        {"id": "J11-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 25, "requiredSkill": "grinding"},
+        {"id": "J11-O4", "sequence": 3, "machineId": "M7", "durationMinutes": 20, "requiredSkill": "finishing"}
+      ]
+    },
+    {
+      "id": "J12", "name": "Compressor Disk Spacer", "priority": 5,
+      "releaseTime": "2026-01-05T09:30:00Z", "deadline": "2026-01-05T21:00:00Z",
+      "operations": [
+        {"id": "J12-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 50, "requiredSkill": "cnc_specialist"},
+        {"id": "J12-O2", "sequence": 1, "machineId": "M5", "durationMinutes": 35, "requiredSkill": "grinding"},
+        {"id": "J12-O3", "sequence": 2, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J13", "name": "Hydraulic Swashplate Rotor", "priority": 7,
+      "releaseTime": "2026-01-05T10:00:00Z", "deadline": "2026-01-05T21:30:00Z",
+      "operations": [
+        {"id": "J13-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 55, "requiredSkill": "machining"},
+        {"id": "J13-O2", "sequence": 1, "machineId": "M4", "durationMinutes": 35, "requiredSkill": "thermal_process"},
+        {"id": "J13-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 30, "requiredSkill": "grinding"},
+        {"id": "J13-O4", "sequence": 3, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "quality"}
+      ]
+    },
+    {
+      "id": "J14", "name": "Exhaust Vectoring Bracket", "priority": 6,
+      "releaseTime": "2026-01-05T10:30:00Z", "deadline": "2026-01-05T22:00:00Z",
+      "operations": [
+        {"id": "J14-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 45, "requiredSkill": "machining"},
+        {"id": "J14-O2", "sequence": 1, "machineId": "M7", "durationMinutes": 25, "requiredSkill": "finishing"},
+        {"id": "J14-O3", "sequence": 2, "machineId": "M6", "durationMinutes": 20, "requiredSkill": "metrology"}
+      ]
+    },
+    {
+      "id": "J15", "name": "High-Torque Spline Coupler", "priority": 4,
+      "releaseTime": "2026-01-05T11:00:00Z", "deadline": "2026-01-05T22:30:00Z",
+      "operations": [
+        {"id": "J15-O1", "sequence": 0, "machineId": "M2", "durationMinutes": 50, "requiredSkill": "machining"},
+        {"id": "J15-O2", "sequence": 1, "machineId": "M3", "durationMinutes": 35, "requiredSkill": "edm_specialist"},
+        {"id": "J15-O3", "sequence": 2, "machineId": "M5", "durationMinutes": 25, "requiredSkill": "grinding"}
+      ]
+    },
+    {
+      "id": "J16", "name": "Auxiliary Power Housing", "priority": 5,
+      "releaseTime": "2026-01-05T11:30:00Z", "deadline": "2026-01-05T23:00:00Z",
+      "operations": [
+        {"id": "J16-O1", "sequence": 0, "machineId": "M1", "durationMinutes": 55, "requiredSkill": "cnc_specialist"},
+        {"id": "J16-O2", "sequence": 1, "machineId": "M7", "durationMinutes": 30, "requiredSkill": "finishing"},
+        {"id": "J16-O3", "sequence": 2, "machineId": "M6", "durationMinutes": 25, "requiredSkill": "quality"}
+      ]
+    }
+  ]
+}

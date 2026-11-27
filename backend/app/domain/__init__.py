@@ -1,0 +1,1 @@
+"""Typed manufacturing domain models."""
